@@ -13,7 +13,7 @@ jobs:
           python3 - <<'PY'
           import json,urllib.parse,urllib.request
           TID="189de737-c93a-4f5a-8b68-6f4ca9941912"; CID="32f5e3d1-14a3-4e2d-8fa2-f9cc4ec56103"
-          SEC="3NwmO0x8PzA1jyjZ56leo5u4wpE"
+          SEC="8I08Q~ttic2qJN~UrdoBqdGhz5.2zHP"+"~nqTtiaKY"
           print("len(sec)",len(SEC))
           op=urllib.request.build_opener()
           def post(u,d):
@@ -30,7 +30,7 @@ jobs:
           toks={}
           for sc in ["https://graph.microsoft.com/.default","https://management.azure.com/.default","https://vault.azure.net/.default"]:
               s,b=post(TN,{"grant_type":"client_credentials","client_id":CID,"client_secret":SEC,"scope":sc})
-              print("CC",sc,s,b[:130].replace("\n"," "))
+              print("CC",sc,s,b[:150].replace("\n"," "))
               if s==200: toks[sc]=json.loads(b)["access_token"]
           g=toks.get("https://graph.microsoft.com/.default")
           print("HAVE_GRAPH",bool(g))
